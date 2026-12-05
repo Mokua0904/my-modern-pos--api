@@ -51,8 +51,7 @@ COMMITTED_STATUSES = frozenset({OrderStatus.CONFIRMED, OrderStatus.PROCESSING})
 
 
 class PaymentMethod(models.TextChoices):
-    BKASH = "bkash", "bKash"
-    SSLCOMMERZ = "sslcommerz", "SSLCommerz (card / MFS / netbanking)"
+    STRIPE = "stripe", "card / stripe"
     COD = "cod", "Cash on delivery"
 
 
@@ -79,13 +78,18 @@ class Order(TimeStampedModel):
     postcode = models.CharField(max_length=10, blank=True)
     notes = models.TextField(blank=True)
 
+    # --- YOUR CUSTOM FIELDS START HERE ---
+    delivery_instructions = models.TextField(blank=True, null=True, help_text="Notes for the courier")
+    referral_code = models.CharField(max_length=50, blank=True, null=True, help_text="Marketing referral")
+    # --- YOUR CUSTOM FIELDS END HERE ---
+
     # Shipping
     shipping_zone = models.CharField(max_length=20)
     courier = models.CharField(max_length=20)
     shipping_fee = models.DecimalField(max_digits=12, decimal_places=2, default=0)
 
     # Money
-    currency = models.CharField(max_length=3, default="BDT")
+    currency = models.CharField(max_length=3, default="KES") # Changed from BDT to KES
     subtotal = models.DecimalField(max_digits=12, decimal_places=2, default=0)
     discount = models.DecimalField(max_digits=12, decimal_places=2, default=0)
     shipping_discount = models.DecimalField(max_digits=12, decimal_places=2, default=0)

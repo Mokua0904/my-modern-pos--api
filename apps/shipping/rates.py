@@ -44,7 +44,7 @@ class _RateCard:
     base_fee: dict[Zone, Decimal]
     per_extra_kg: dict[Zone, Decimal]
     eta_days: dict[Zone, int]
-    cod_rate: Decimal  # fraction of COD amount
+    cod_rate: Decimal
     included_grams: int = 1000
 
 
@@ -109,3 +109,8 @@ def get_calculator(courier: str) -> RateCalculator:
 def quote_all(zone: Zone, weight_grams: int, cod_amount: Decimal = ZERO) -> list[ShippingQuote]:
     quotes = [calc.quote(zone, weight_grams, cod_amount) for calc in CALCULATORS.values()]
     return sorted(quotes, key=lambda q: (q.total, q.eta_days))
+
+CALCULATORS = {
+    "standard": "Standard Delivery",
+    "express": "Express Delivry"
+}

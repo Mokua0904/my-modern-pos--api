@@ -25,11 +25,11 @@ env = environ.Env(
     RENDER_EXTERNAL_HOSTNAME=(str, ""),
     VAT_RATE=(str, "0.05"),
     RESERVATION_TTL_MINUTES=(int, 30),
-    DEFAULT_CURRENCY=(str, "BDT"),
+    DEFAULT_CURRENCY=(str, "KES"), # Changed to KES
     ACCESS_TOKEN_MINUTES=(int, 30),
     REFRESH_TOKEN_DAYS=(int, 7),
-    BKASH_WEBHOOK_SECRET=(str, "bkash-sandbox-secret"),
-    SSLCOMMERZ_WEBHOOK_SECRET=(str, "sslcommerz-sandbox-secret"),
+    STRIPE_SECRET_KEY=(str, "sk_test_your_key_here"),
+    STRIPE_WEBHOOK_SECRET=(str, "whsec_your_secret_here"),
 )
 environ.Env.read_env(BASE_DIR / ".env")
 
@@ -109,7 +109,7 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 LANGUAGE_CODE = "en-us"
-TIME_ZONE = "Asia/Dhaka"
+TIME_ZONE = "Africa/Nairobi" # Changed from Asia/Dhaka
 USE_I18N = True
 USE_TZ = True
 
@@ -145,9 +145,8 @@ SIMPLE_JWT = {
 }
 
 SPECTACULAR_SETTINGS = {
-    "TITLE": "E-commerce API",
-    "DESCRIPTION": "Catalog, cart, checkout, payments, shipping, promotions and reviews "
-    "for a Bangladesh retail storefront.",
+    "TITLE": "Modern POS API",
+    "DESCRIPTION": "Catalog, cart, checkout, payments, shipping, promotions and reviews for a modern retail store.",
     "VERSION": "0.1.0",
     "SERVE_INCLUDE_SCHEMA": False,
     "COMPONENT_SPLIT_REQUEST": True,
@@ -161,20 +160,21 @@ VAT_RATE = Decimal(env("VAT_RATE"))
 RESERVATION_TTL_MINUTES = env("RESERVATION_TTL_MINUTES")
 CART_TOKEN_HEADER = "X-Cart-Token"
 
+# Replaced old providers with Stripe and COD
 PAYMENT_PROVIDERS = {
-    "bkash": {
-        "adapter": "apps.payments.adapters.bkash.BkashSandboxAdapter",
-        "webhook_secret": env("BKASH_WEBHOOK_SECRET"),
-    },
-    "sslcommerz": {
-        "adapter": "apps.payments.adapters.sslcommerz.SSLCommerzSandboxAdapter",
-        "webhook_secret": env("SSLCOMMERZ_WEBHOOK_SECRET"),
+    "stripe": {
+        "adapter": "apps.payments.adapters.stripe.StripeAdapter",
+        "webhook_secret": env("STRIPE_WEBHOOK_SECRET"),
     },
     "cod": {
         "adapter": "apps.payments.adapters.cod.CashOnDeliveryAdapter",
         "webhook_secret": "",
     },
 }
+
+# Stripe API Keys
+STRIPE_SECRET_KEY = env("STRIPE_SECRET_KEY")
+STRIPE_WEBHOOK_SECRET = env("STRIPE_WEBHOOK_SECRET")
 
 LOGGING = {
     "version": 1,

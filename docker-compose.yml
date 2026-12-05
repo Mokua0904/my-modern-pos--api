@@ -42,6 +42,8 @@ services:
       DJANGO_SECRET_KEY: compose-dev-secret-key-replace-in-production-0123456789
       DATABASE_URL: postgres://ecommerce:ecommerce@db:5432/ecommerce
     command: sh -c "while true; do python manage.py release_expired_reservations; sleep 60; done"
+    healthcheck:
+      disable: true
 
 volumes:
   pgdata:

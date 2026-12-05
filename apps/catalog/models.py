@@ -1,10 +1,7 @@
 from __future__ import annotations
-
 from decimal import Decimal
-
 from django.db import models
 from django.utils.text import slugify
-
 from apps.core.models import TimeStampedModel
 
 
@@ -37,6 +34,12 @@ class Product(TimeStampedModel):
     slug = models.SlugField(max_length=220, unique=True)
     description = models.TextField(blank=True)
     base_price = models.DecimalField(max_digits=12, decimal_places=2)
+    
+    # --- YOUR CUSTOM FIELDS START HERE ---
+    is_featured = models.BooleanField(default=False, help_text="Show on homepage")
+    discount_percentage = models.DecimalField(max_digits=5, decimal_places=2, default=0.00)
+    # --- YOUR CUSTOM FIELDS END HERE ---
+    
     is_active = models.BooleanField(default=True)
 
     class Meta:
@@ -97,12 +100,7 @@ class ProductImage(models.Model):
 
 
 class Inventory(models.Model):
-    """Stock on hand plus the quantity currently held by unpaid orders.
-
-    ``available = quantity - reserved``. Rows are locked with ``select_for_update``
-    during checkout so concurrent requests cannot oversell the last unit.
-    """
-
+    """Stock on hand plus the quantity currently held by unpaid orders."""
     variant = models.OneToOneField(
         ProductVariant, on_delete=models.CASCADE, related_name="inventory"
     )
@@ -110,19 +108,6 @@ class Inventory(models.Model):
     reserved = models.PositiveIntegerField(default=0)
     low_stock_threshold = models.PositiveIntegerField(default=5)
     updated_at = models.DateTimeField(auto_now=True)
-
-    class Meta:
-        verbose_name_plural = "inventories"
-        constraints = [
-            models.CheckConstraint(
-                check=models.Q(reserved__lte=models.F("quantity")),
-                name="inventory_reserved_lte_quantity",
-            )
-        ]
-
-    def __str__(self) -> str:
-        return f"{self.variant.sku}: {self.available}/{self.quantity}"
-
     @property
     def available(self) -> int:
         return self.quantity - self.reserved

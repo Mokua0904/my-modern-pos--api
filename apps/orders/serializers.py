@@ -44,6 +44,8 @@ class OrderSerializer(serializers.ModelSerializer):
             "district",
             "postcode",
             "notes",
+            "delivery_instructions", # Added custom field
+            "referral_code",         # Added custom field
             "shipping_zone",
             "courier",
             "shipping_fee",
@@ -88,9 +90,10 @@ class OrderListSerializer(serializers.ModelSerializer):
 
 class CheckoutSerializer(serializers.Serializer):
     customer_name = serializers.CharField(max_length=120)
+    # Changed to Kenyan phone number format
     phone = serializers.RegexField(
-        regex=r"^(\+8801|01)[3-9]\d{8}$",
-        error_messages={"invalid": "Enter a valid Bangladeshi mobile number (e.g. 017XXXXXXXX)."},
+        regex=r"^(\+254|0)[17]\d{8}$",
+        error_messages={"invalid": "Enter a valid Kenyan mobile number (e.g. 0712345678 or +254712345678)."},
     )
     email = serializers.EmailField(required=False, allow_blank=True, default="")
     address_line = serializers.CharField(max_length=255)
@@ -101,6 +104,11 @@ class CheckoutSerializer(serializers.Serializer):
     payment_method = serializers.ChoiceField(choices=PaymentMethod.choices)
     coupon_code = serializers.CharField(max_length=40, required=False, allow_blank=True, default="")
     notes = serializers.CharField(required=False, allow_blank=True, default="")
+    
+    # Added custom fields for checkout
+    delivery_instructions = serializers.CharField(required=False, allow_blank=True, default="")
+    referral_code = serializers.CharField(required=False, allow_blank=True, default="")
+
     guest_token = serializers.UUIDField(
         required=False,
         help_text=f"Guest cart token; alternatively send the {settings.CART_TOKEN_HEADER} header.",

@@ -51,6 +51,7 @@ class ProductListSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Product
+        # YOUR CUSTOM FIELDS ADDED HERE
         fields = (
             "id",
             "name",
@@ -61,6 +62,8 @@ class ProductListSerializer(serializers.ModelSerializer):
             "price_from",
             "thumbnail",
             "is_active",
+            "is_featured",           # Added
+            "discount_percentage",   # Added
         )
 
     def get_thumbnail(self, obj: Product) -> str | None:

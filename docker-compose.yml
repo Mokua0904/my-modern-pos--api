@@ -36,7 +36,7 @@ services:
   reservation-sweeper:
     build: .
     depends_on:
-      db:
+      api:
         condition: service_healthy
     environment:
       DJANGO_SECRET_KEY: compose-dev-secret-key-replace-in-production-0123456789

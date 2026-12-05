@@ -106,8 +106,8 @@ def test_checkout_empty_cart_rejected(user, dhaka_address):
         services.place_order(
             cart=cart,
             address=dhaka_address,
-            courier="pathao",
-            payment_method=PaymentMethod.BKASH,
+            courier="standard",
+            payment_method=PaymentMethod.STRIPE,
             user=user,
         )
 

@@ -94,11 +94,11 @@ def heavy_product(category) -> Product:
 def dhaka_address() -> ShippingAddress:
     return ShippingAddress(
         customer_name="Rahim Uddin",
-        phone="01711223344",
+        phone="0712345678,
         email="rahim@example.com",
         address_line="House 12, Road 5, Dhanmondi",
         area="Dhanmondi",
-        district="Dhaka",
+        district="Nairobi",
         postcode="1205",
     )
 
@@ -107,10 +107,10 @@ def dhaka_address() -> ShippingAddress:
 def chittagong_address() -> ShippingAddress:
     return ShippingAddress(
         customer_name="Karim Chowdhury",
-        phone="01811223344",
+        phone="0712345678",
         address_line="GEC Circle",
         area="Khulshi",
-        district="Chattogram",
+        district="Mombasa",
         postcode="4000",
     )
 
@@ -146,8 +146,8 @@ def place(user, dhaka_address):
     def _place(
         *lines,
         address=dhaka_address,
-        courier="pathao",
-        payment_method=PaymentMethod.BKASH,
+        courier="standard",
+        payment_method=PaymentMethod.STRIPE,
         coupon_code="",
         owner=user,
     ):

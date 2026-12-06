@@ -65,7 +65,10 @@ def test_checkout_totals_with_shipping_and_vat(place, variant, heavy_product, se
 
 def test_checkout_outside_dhaka_cod_adds_cod_fee_and_confirms(place, variant, chittagong_address):
     order = place(
-        (variant, 1), address=chittagong_address, courier="standard", payment_method=PaymentMethod.COD
+        (variant, 1),
+          address=chittagong_address,
+            courier="standard", 
+            payment_method=PaymentMethod.COD,
     )
     # 400 base + 1% COD fee on 1150 = 11.50 -> Total shipping = 411.50
     assert order.shipping_fee == Decimal("411.50")

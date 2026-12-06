@@ -93,7 +93,11 @@ class CheckoutSerializer(serializers.Serializer):
     # Changed to Kenyan phone number format
     phone = serializers.RegexField(
         regex=r"^(\+254|0)[17]\d{8}$",
-        error_messages={"invalid": "Enter a valid Kenyan mobile number (e.g. 0712345678 or +254712345678)."},
+        error_messages={
+            "invalid": "Enter a valid Ke"
+            "nyan mobile number (e.g. 0712345678 or +"
+            "254712345678)."
+            },
     )
     email = serializers.EmailField(required=False, allow_blank=True, default="")
     address_line = serializers.CharField(max_length=255)

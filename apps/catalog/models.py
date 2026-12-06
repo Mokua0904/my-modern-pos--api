@@ -1,7 +1,10 @@
 from __future__ import annotations
+
 from decimal import Decimal
+
 from django.db import models
 from django.utils.text import slugify
+
 from apps.core.models import TimeStampedModel
 
 
@@ -108,6 +111,9 @@ class Inventory(models.Model):
     reserved = models.PositiveIntegerField(default=0)
     low_stock_threshold = models.PositiveIntegerField(default=5)
     updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self) -> str:
+            return f"{self.variant.sku} -available: {self.quantity - self.reserved}"
     @property
     def available(self) -> int:
         return self.quantity - self.reserved
@@ -115,3 +121,5 @@ class Inventory(models.Model):
     @property
     def is_low(self) -> bool:
         return self.available <= self.low_stock_threshold
+
+  

@@ -79,8 +79,14 @@ class Order(TimeStampedModel):
     notes = models.TextField(blank=True)
 
     # --- YOUR CUSTOM FIELDS START HERE ---
-    delivery_instructions = models.TextField(blank=True, null=True, help_text="Notes for the courier")
-    referral_code = models.CharField(max_length=50, blank=True, null=True, help_text="Marketing referral")
+    delivery_instructions = models.TextField(
+        blank=True, null=True, help_text=
+        "Notes for the courier"
+        )
+    referral_code = models.CharField(
+        max_length=50, blank=True, null=
+        True, help_text="Marketing referral"
+        )
     # --- YOUR CUSTOM FIELDS END HERE ---
 
     # Shipping

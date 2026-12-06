@@ -1,6 +1,8 @@
 import stripe
 from django.conf import settings
+
 from .base import PaymentAdapter
+
 
 class StripeAdapter(PaymentAdapter):
     def __init__(self):
